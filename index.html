@@ -153,6 +153,30 @@
     <p><a href="https://github.com/jpriest404/nyc-schools-python-eda">Executive Summary</a></p>
   </div>
 
+  <div class="card">
+    <h3>International Student Mental Health Analysis</h3>
+    <img class="chart" src="mental_health.png" alt="SQL query averaging depression, social connectedness, and acculturative stress scores for international students by length of stay, with the nine-row results table">
+    <p>PostgreSQL. A 2018 survey of students at a Japanese international university, testing whether mental health scores change with length of stay abroad.</p>
+    <p><strong>Finding:</strong> Among 201 international students, depression does not fade with time abroad. Average PHQ-9 scores peak in year 3 (9.09), and acculturative stress peaks in year 4 (87.71), where social connectedness is at its lowest.</p>
+    <p><strong>Recommendation:</strong> Aim support at the middle years of a stay, not just at arrival, and never let an average built on one student drive a decision.</p>
+    <p><strong>Scenario:</strong> A published study at a Japanese international university found that international students faced higher mental health risk than the general population, with social connectedness and acculturative stress as predictors. I used PostgreSQL on the university survey data to test whether the data told the same story, and whether length of stay changed it.</p>
+    <p><strong>Challenge and solution:</strong> The long-stay rows rest on a single student each, so I read every average next to its count and drew conclusions only from the groups with real numbers, stays 1 to 4, which hold 180 of the 201 students.</p>
+    <p><strong>What I learned:</strong> An average without its count is only half a result. The honest story sits in the big groups: adjustment does not simply get easier with time, and support aimed only at new arrivals misses the hardest years.</p>
+    <p class="tools">Tools: PostgreSQL</p>
+  </div>
+
+  <div class="card">
+    <h3>Investigating Netflix Movies: The 1990s</h3>
+    <img class="chart" src="netflix_genres.png" alt="Bar chart of movie genres released in the 1990s, led by Action with 48 titles, then Dramas with 44 and Comedies with 40">
+    <p>Python (pandas, matplotlib, Jupyter). The Netflix catalog filtered to 1990s movies, profiling durations and genres for a nostalgia-focused production company.</p>
+    <p><strong>Finding:</strong> The typical 1990s movie in the catalog runs 94 minutes, and only 7 short action movies (under 90 minutes) appear, even though Action leads all genres with 48 titles.</p>
+    <p><strong>Recommendation:</strong> Program the nostalgia slate around full-length features, and look past Action for depth: Dramas (44) and Comedies (40) carry most of the decade behind it.</p>
+    <p><strong>Scenario:</strong> A production company that specializes in nostalgic styles wants to make a 1990s style movie and needs the shape of the era first. Working in Python with pandas and matplotlib over the Netflix catalog (4,812 titles), I filtered to movies released from 1990 to 1999 and profiled their durations and genres.</p>
+    <p><strong>Challenge and solution:</strong> The catalog mixes TV shows with movies from every era, so the filters carried the analysis: movies only, 1990 to 1999, then the same duration and genre cuts applied every time. For the typical duration I used the mode rather than the mean, because a few very long titles pull an average up.</p>
+    <p><strong>What I learned:</strong> A decade remembered for action blockbusters is mostly drama and comedy by count, and only 7 of its action titles run under 90 minutes. Check the shape of the data before trusting the reputation of the era.</p>
+    <p class="tools">Tools: Python (pandas, matplotlib), Jupyter</p>
+  </div>
+
   <h2>Skills</h2>
   <p class="skills"><strong>Analysis:</strong> SQL (T-SQL, PostgreSQL, BigQuery), Excel (pivot tables, large-dataset cleaning)<br>
   <strong>Visualization:</strong> Tableau, Power BI (introductory)<br>
