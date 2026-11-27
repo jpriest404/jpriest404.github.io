@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>John "Jack" Priest, MBA | Business & Operations Analyst</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6K7HH6PNP6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6K7HH6PNP6');
+</script>
 <style>
   body { font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #0f2a43; color: #fff; padding: 48px 20px; text-align: center; }
@@ -246,6 +254,25 @@
     nums.forEach(function (el) { io2.observe(el); });
   }
 })();
+</script>
+<script>
+  // Fire a GA4 event the first time each project card scrolls into view,
+  // so the owner can see per-project views in the Analytics dashboard.
+  (function () {
+    if (!('IntersectionObserver' in window)) { return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var title = entry.target.querySelector('h3');
+          gtag('event', 'project_view', {
+            project_name: title ? title.textContent.trim() : 'Unknown project'
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.card').forEach(function (card) { observer.observe(card); });
+  })();
 </script>
 </body>
 </html>
