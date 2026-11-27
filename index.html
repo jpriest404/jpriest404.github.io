@@ -76,14 +76,14 @@
     <div class="stat"><span class="num">$50K/yr</span><span class="label">saved on QC and vendor spending</span></div>
   </div>
 
-    <h2>Questions I explore</h2>   
-  <ul>     
-    <li><strong>Where is margin leaking, and what is driving it?</strong> In the Superstore analysis, Furniture loses 3.3% while Technology earns 15.8%, and Tables alone are 84% of the Furniture loss. <a href="https://github.com/jpriest404/superstore-sales-analysis-sql">See the analysis</a></li>     
-    <li><strong>Which costs can a manager actually control?</strong> At Medina, $50K a year saved on QC and vendor spending, and a $284K annual reduction from send-out versus in-house analysis.</li>     
-    <li><strong>Where does turnaround time break down?</strong> At Osceola, nurse collection fell from 1 hour to under 15 minutes, and in-lab UA/CBC turnaround runs 15 minutes against a 1-hour standard.</li>     
-    <li><strong>Which customers are worth winning over?</strong> Cyclistic casual riders take longer leisure trips Friday to Sunday around tourist spots, while members ride weekday commutes. In wholesale, card fees at 3% versus 1% for bank transfer quietly eat margin on the largest accounts. <a href="https://github.com/jpriest404/cyclistic_bikeshare_analysis">Cyclistic</a> · <a href="https://github.com/jpriest404/wholesale-revenue-sql-analysis">Wholesale</a></li>   
-  </ul>  
-  
+  <h2>Questions I explore</h2>
+  <ul>
+    <li><strong>Where is margin leaking, and what is driving it?</strong> In the Superstore analysis, Furniture loses 3.3% while Technology earns 15.8%, and Tables alone are 84% of the Furniture loss. <a href="https://github.com/jpriest404/superstore-sales-analysis-sql">See the analysis</a></li>
+    <li><strong>Which costs can a manager actually control?</strong> At Medina, $50K a year saved on QC and vendor spending, and a $284K annual reduction from send-out versus in-house analysis.</li>
+    <li><strong>Where does turnaround time break down?</strong> At Osceola, nurse collection fell from 1 hour to under 15 minutes, and in-lab UA/CBC turnaround runs 15 minutes against a 1-hour standard.</li>
+    <li><strong>Which customers are worth winning over?</strong> Cyclistic casual riders take longer leisure trips Friday to Sunday around tourist spots, while members ride weekday commutes. In wholesale, card fees at 3% versus 1% for bank transfer quietly eat margin on the largest accounts. <a href="https://github.com/jpriest404/cyclistic_bikeshare_analysis">Cyclistic</a> · <a href="https://github.com/jpriest404/wholesale-revenue-sql-analysis">Wholesale</a></li>
+  </ul>
+
   <h2>Projects</h2>
 
   <div class="card">
@@ -92,6 +92,9 @@
     <p>15 business questions answered in T-SQL over 6,500 orders: profitability by category, region, segment, and product. Technology earns more than the whole company keeps; Furniture's losses, driven by Tables and deep discounting, eat the difference. The headline questions were then re-answered in Excel (Power Query pivot tables fed live from SQL Server) and visualized in Tableau; all three methods agree to the dollar.</p>
     <p><strong>Finding:</strong> Furniture loses money at every discount level from 20% up, and Tables alone account for 84% of the Furniture loss.</p>
     <p><strong>Recommendation:</strong> Cap Furniture discounts and fix Tables pricing before chasing more sales volume.</p>
+    <p><strong>Scenario:</strong> Retail sales look healthy, so the question was where profit was actually leaking and what management should fix first. I answered fifteen business questions in SQL over 6,500 order lines, then re-answered the headline questions in Excel and Tableau.</p>
+    <p><strong>Challenge and solution:</strong> The hardest part was the share of total math. Technology earns about 106 percent of total profit while Furniture loses money, so a category can be more than 100 percent of profit when another category is negative. I used window functions to prove that, and I checked the work with control totals at every step until all three methods agreed to the dollar on $2,881,925 in sales and $260,282 in profit.</p>
+    <p><strong>What I learned:</strong> Verification is the work, not an afterthought. If two methods disagree, that is a bug to find, not a rounding error to accept. I would also start with the discount analysis next time, since the discount lens explains the margin story.</p>
     <p class="tools">Tools: T-SQL, SQL Server, Excel, Tableau</p>
     <div class="link-cols">
       <div>
@@ -118,6 +121,9 @@
     <p>SQL (BigQuery) and Tableau. Casual vs member rider behavior over 12 months; casual riders take longer leisure trips, spike Friday to Sunday, and cluster at tourist spots like Navy Pier. Three recommendations to convert casuals to members.</p>
     <p><strong>Finding:</strong> Casual riders ride for leisure (longer trips, Friday to Sunday, tourist areas), while members ride weekday commute patterns.</p>
     <p><strong>Recommendation:</strong> Aim membership offers at weekend leisure riders and tourist corridors, where casual use is already heaviest.</p>
+    <p><strong>Scenario:</strong> A Chicago bike share company grows by converting casual riders into annual members. I compared the two groups across twelve months of trips to find where conversion marketing should aim.</p>
+    <p><strong>Challenge and solution:</strong> The hardest part was cleaning twelve months of trip records into one consistent table before any comparison meant anything. Once the data was trustworthy, the pattern was clear. Members ride like commuters on weekdays, while casual riders take longer trips, spike Friday to Sunday, and cluster at tourist spots like Navy Pier.</p>
+    <p><strong>What I learned:</strong> Aim at the leisure pattern instead of fighting it. Put membership offers where casual use is already heaviest, time campaigns to the weekend peak, and pitch the membership on the long weekend rides casuals already take, because that is where a membership pays for itself fastest.</p>
     <p class="tools">Tools: SQL (BigQuery), Tableau</p>
     <p><a href="https://github.com/jpriest404/cyclistic_bikeshare_analysis">Executive Summary</a> · <a href="https://public.tableau.com/app/profile/john.priest6272/viz/cyclisticdataanalysischarts/CyclisticBike-ShareMembervs_CasualUsageTrends">Live Tableau dashboard</a></p>
   </div>
@@ -127,6 +133,9 @@
     <p>PostgreSQL. Net revenue (gross minus payment fees) by product line, month, and three regional warehouses.</p>
     <p><strong>Finding:</strong> Card payment fees (3%, vs 1% for bank transfer) quietly eat margin on the largest accounts.</p>
     <p><strong>Recommendation:</strong> Move large accounts from card to bank transfer to recover up to 2% net margin.</p>
+    <p><strong>Scenario:</strong> Gross revenue by product line looked fine, but the company does not keep gross revenue. I rebuilt revenue as net, gross minus payment fees, and cut it by product line, month, and three regional warehouses.</p>
+    <p><strong>Challenge and solution:</strong> The hardest part was getting the net definition right and applying it consistently. Card payments cost 3 percent in fees and bank transfers cost 1 percent, and the largest accounts were disproportionately paying by card, so the 3 percent fee was eating margin exactly where the volume was biggest.</p>
+    <p><strong>What I learned:</strong> This is money the company already earned and was handing to the payment processor. Moving large accounts to bank transfer recovers up to two points of net margin on those accounts, with no price increase and no new sales.</p>
     <p class="tools">Tools: PostgreSQL</p>
     <p><a href="https://github.com/jpriest404/wholesale-revenue-sql-analysis">Executive Summary</a></p>
   </div>
@@ -135,6 +144,9 @@
     <h3>NYC Schools Standardized Testing EDA</h3>
     <p>Python (pandas, NumPy, Jupyter). SAT scores for NYC public high schools, cleaned and combined into a single composite score for comparison across boroughs.</p>
     <p><strong>Finding:</strong> Stuyvesant HS tops average math (754) and composite score (2,144); Manhattan shows the widest spread between its schools.</p>
+    <p><strong>Scenario:</strong> Compare SAT performance across New York City public high schools fairly, by school and by borough. I cleaned the public SAT results in Python with pandas and NumPy, then combined the section scores into one composite score for a single comparison scale.</p>
+    <p><strong>Challenge and solution:</strong> The hardest part was the cleaning. School names and borough labels needed standardizing before any grouping was honest, and missing scores had to be handled deliberately instead of silently dropped.</p>
+    <p><strong>What I learned:</strong> An average is a summary, not an answer. Manhattan shows the widest spread between its schools of any borough, so a borough average hides the real story, and the distribution is usually where the story is. Stuyvesant tops the table with an average math score of 754 and a composite of 2,144.</p>
     <p class="tools">Tools: Python (pandas, NumPy), Jupyter</p>
     <p><a href="https://github.com/jpriest404/nyc-schools-python-eda">Executive Summary</a></p>
   </div>
