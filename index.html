@@ -95,6 +95,33 @@
   <h2>Projects</h2>
 
   <div class="card">
+    <h3>DataCo Supply Chain Analysis: The Promise Problem</h3>
+    <img class="chart" src="dataco_q1.png" alt="Q1 headline numbers from the DataCo Tableau workbook: average days for shipment scheduled 2.93, average days for shipping real 3.50, average delay 0.57, late rate 57.29 percent">
+    <p>An analysis of 172,765 shipped order lines for a global retail supply chain. 57.29% of lines arrived late, and the cause was not slow shipping. Actual delivery times barely move across service levels while the promised times collapse, so the faster the promise, the worse the record: First Class, promising 1 day and delivering in 2, was late on 100% of its 26,513 lines. The same eight questions were answered in SQL, Tableau, and Excel, with every figure verified across all three tools.</p>
+    <p><strong>Finding:</strong> Lateness tracks the promise, not the performance. Standard Class promises 4 days and delivers in 3.99 (39.77% late); First Class promises 1 and delivers in 2.00 (100.00% late). All 23 regions sit between 51.60% and 60.15% late, so the pattern is systemic, not regional.</p>
+    <p><strong>Recommendation:</strong> Reset the First Class promise to a window the network demonstrably meets, reprice or re-promise Second Class, and direct improvement work by late volume (Central America, Western Europe, and the five biggest categories), reporting every late rate with its line count.</p>
+    <p><strong>Scenario:</strong> A supply chain missing on more than half its deliveries usually blames the warehouse or the carriers. I set out to find where the late deliveries actually come from: the operation, the regions, the products, the calendar, or the promises made at checkout. The dataset holds 180,519 order lines from January 2015 to January 2018 and $36.78M in raw sales.</p>
+    <p><strong>Challenge and solution:</strong> The raw file was kept untouched. A staging copy was cleaned into an analysis table of 172,765 shipped lines after excluding 7,754 canceled lines, and clean sales of $35,214,429.65 plus canceled sales of $1,570,305.36 reconcile to the raw total to the cent. Three separate lateness signals in the data were proven to be one fact recorded three ways, and a suspected label defect (trailing spaces in region, category, and product names) was tested and cleared before any cleaning was applied, because a data-quality flag is a hypothesis, not an instruction.</p>
+    <p><strong>What I learned:</strong> The scariest number in a dataset is not always the story. The highest late rate, 68.85%, sits on 61 lines and means nothing, while the real story is a plain one: the operation ships at a consistent speed and the promises are what fail. Read every rate next to its count.</p>
+    <p class="tools">Tools: SQL Server (T-SQL), Tableau, Excel PivotTables, Python (pandas, in progress)</p>
+    <div class="link-cols">
+      <div>
+        <h4>SQL</h4>
+        <a href="https://github.com/jpriest404/dataco-supply-chain-analysis/blob/main/Project-3-Executive-Summary.md">Executive Summary</a>
+        <a href="https://github.com/jpriest404/dataco-supply-chain-analysis">Repository (code and queries)</a>
+      </div>
+      <div>
+        <h4>Tableau</h4>
+        <a href="https://public.tableau.com/app/profile/john.priest6272/viz/DataCoProject_17956426704390/About">Live Tableau dashboard</a>
+      </div>
+      <div>
+        <h4>Excel</h4>
+        <a href="https://github.com/jpriest404/dataco-supply-chain-analysis/blob/main/README.md">Excel phase: method and results</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
     <h3>Superstore Sales Analysis (SQL, Excel, Tableau)</h3>
     <img class="chart" src="category_margin.png" alt="Profit margin by category: Technology 15.8 percent, Office Supplies 9.5 percent, Furniture negative 3.3 percent">
     <p>15 business questions answered in T-SQL over 6,500 orders: profitability by category, region, segment, and product. Technology earns more than the whole company keeps; Furniture's losses, driven by Tables and deep discounting, eat the difference. The headline questions were then re-answered in Excel (Power Query pivot tables fed live from SQL Server) and visualized in Tableau; all three methods agree to the dollar.</p>
